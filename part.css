@@ -1,0 +1,639 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow: hidden;
+    background: #05051b;
+}
+
+/* =========================
+   NIGHT SKY
+========================= */
+
+.sky {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            #24245c 0%,
+            #11143d 35%,
+            #080927 65%,
+            #030316 100%
+        );
+}
+
+/* =========================
+   STARS
+========================= */
+
+.stars,
+.stars2 {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, white 1px, transparent 1.5px),
+        radial-gradient(circle, #bfc8ff 1px, transparent 1.5px),
+        radial-gradient(circle, #ffffff 1.2px, transparent 1.7px);
+
+    background-size:
+        120px 120px,
+        180px 180px,
+        250px 250px;
+
+    background-position:
+        10px 20px,
+        50px 80px,
+        120px 30px;
+
+    animation: starsMove 20s linear infinite;
+}
+
+.stars2 {
+    opacity: 0.45;
+    transform: scale(1.4);
+    animation-duration: 35s;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-120px);
+    }
+}
+
+/* =========================
+   MOON
+========================= */
+
+.moon {
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    right: 12%;
+    top: 9%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fffde8,
+            #fff7bd 45%,
+            #ddd49b 100%
+        );
+
+    box-shadow:
+        0 0 25px #fff8c7,
+        0 0 70px rgba(255, 245, 180, 0.45);
+
+    animation: moonFloat 5s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+.moon-crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(160, 150, 105, 0.18);
+}
+
+.crater1 {
+    width: 30px;
+    height: 30px;
+    left: 25px;
+    top: 35px;
+}
+
+.crater2 {
+    width: 18px;
+    height: 18px;
+    right: 30px;
+    top: 65px;
+}
+
+.crater3 {
+    width: 25px;
+    height: 25px;
+    left: 65px;
+    bottom: 25px;
+}
+
+/* =========================
+   CLOUDS
+========================= */
+
+.cloud {
+    position: absolute;
+
+    width: 180px;
+    height: 45px;
+
+    background: rgba(120, 130, 190, 0.08);
+
+    border-radius: 50px;
+
+    filter: blur(2px);
+
+    animation: cloudMove 25s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 80px;
+    height: 80px;
+    left: 25px;
+    bottom: 10px;
+}
+
+.cloud::after {
+    width: 60px;
+    height: 60px;
+    right: 25px;
+    bottom: 8px;
+}
+
+.cloud1 {
+    top: 25%;
+    left: -200px;
+}
+
+.cloud2 {
+    top: 40%;
+    left: -400px;
+    transform: scale(0.7);
+    animation-duration: 35s;
+    animation-delay: 5s;
+}
+
+@keyframes cloudMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(130vw);
+    }
+}
+
+/* =========================
+   SHOOTING STAR
+========================= */
+
+.shooting-star {
+    position: absolute;
+
+    width: 100px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        white
+    );
+
+    transform: rotate(-35deg);
+
+    top: 20%;
+    left: -120px;
+
+    animation: shooting 5s linear infinite;
+}
+
+.star-two {
+    top: 45%;
+    animation-delay: 3s;
+}
+
+@keyframes shooting {
+    0% {
+        left: -150px;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    30% {
+        left: 110%;
+        opacity: 0;
+    }
+
+    100% {
+        left: 110%;
+        opacity: 0;
+    }
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.card {
+    position: absolute;
+
+    width: min(90%, 470px);
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(37, 35, 91, 0.82),
+            rgba(9, 9, 35, 0.90)
+        );
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.55),
+        inset 0 1px rgba(255, 255, 255, 0.12);
+
+    animation: cardAppear 1.5s ease forwards;
+
+    z-index: 10;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Card Glow */
+
+.card-glow {
+    position: absolute;
+    inset: -2px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(175, 150, 255, 0.35),
+        transparent
+    );
+
+    opacity: 0.4;
+
+    z-index: -1;
+
+    animation: glowMove 4s linear infinite;
+}
+
+@keyframes glowMove {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.moon-icon {
+    font-size: 50px;
+
+    margin-bottom: 10px;
+
+    animation: moonIcon 2s ease-in-out infinite;
+}
+
+@keyframes moonIcon {
+    0%, 100% {
+        transform: rotate(-8deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(8deg) translateY(-7px);
+    }
+}
+
+.small-text {
+    color: #aaa8d7;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: white;
+
+    font-size: clamp(32px, 7vw, 48px);
+
+    line-height: 1.15;
+
+    font-weight: 700;
+
+    text-shadow:
+        0 0 20px rgba(180, 160, 255, 0.35);
+}
+
+h1 span {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: clamp(24px, 5vw, 34px);
+
+    color: #d6c5ff;
+
+    font-weight: 500;
+
+    text-shadow:
+        0 0 20px rgba(192, 160, 255, 0.5);
+}
+
+/* =========================
+   DECORATIVE LINE
+========================= */
+
+.line {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 22px 0;
+
+    color: #cbb5ff;
+
+    font-size: 12px;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+    color: #d9d8ed;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    border: none;
+
+    padding: 13px 25px;
+
+    border-radius: 50px;
+
+    color: white;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8667db,
+            #bd75cf
+        );
+
+    box-shadow:
+        0 8px 25px rgba(154, 103, 220, 0.35);
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+
+    box-shadow:
+        0 12px 35px rgba(190, 120, 230, 0.55);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* =========================
+   WISH MESSAGE
+========================= */
+
+.wish-message {
+    position: relative;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 13px 22px;
+
+    border: 1px solid rgba(244, 210, 255, 0.28);
+    border-radius: 18px;
+
+    background: rgba(151, 105, 203, 0.16);
+
+    color: #f1dcff;
+
+    font-size: 15px;
+    line-height: 1.5;
+
+    opacity: 0;
+
+    transform: translateY(15px) scale(0.92);
+
+    box-shadow: 0 0 0 rgba(222, 170, 255, 0);
+
+    transition: opacity 0.45s ease, transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.wish-message.show {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+
+    box-shadow:
+        0 0 25px rgba(215, 159, 255, 0.25),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+
+    animation: wishFloat 3s ease-in-out 0.45s infinite;
+}
+
+.wish-message::before,
+.wish-message::after {
+    content: "✦";
+    position: absolute;
+
+    color: #ffe8a8;
+    font-size: 11px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wish-message::before {
+    left: -14px;
+    top: 4px;
+}
+
+.wish-message::after {
+    right: -14px;
+    bottom: 4px;
+}
+
+.wish-message.show::before,
+.wish-message.show::after {
+    animation: wishSparkle 1.2s ease-out 0.25s forwards;
+}
+
+@keyframes wishFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-4px) scale(1.01);
+    }
+}
+
+@keyframes wishSparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-30deg);
+    }
+
+    45% {
+        opacity: 1;
+        transform: scale(1.4) rotate(15deg);
+    }
+
+    100% {
+        opacity: 0.35;
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* =========================
+   SIGNATURE
+========================= */
+
+.signature {
+    margin-top: 25px;
+
+    color: #8f8db8;
+
+    font-size: 13px;
+
+    font-style: italic;
+}
+
+/* =========================
+   BOTTOM GLOW
+========================= */
+
+.bottom-glow {
+    position: absolute;
+
+    width: 600px;
+    height: 200px;
+
+    left: 50%;
+    bottom: -150px;
+
+    transform: translateX(-50%);
+
+    background: #7661d8;
+
+    filter: blur(100px);
+
+    opacity: 0.15;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .moon {
+        width: 100px;
+        height: 100px;
+
+        right: 7%;
+        top: 7%;
+    }
+
+    .card {
+        padding: 35px 23px;
+
+        border-radius: 25px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    .moon-icon {
+        font-size: 42px;
+    }
+
+    .cloud {
+        opacity: 0.5;
+    }
+}
